@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --fv-emerald-950: #031e16;
+    --fv-emerald-900: #052e22;
+    --fv-emerald-800: #064e3b;
+    --fv-emerald-700: #047857;
+    --fv-gold-400: #e5c158;
+    --fv-gold-500: #d4af37;
+    --fv-gold-600: #b88a1e;
+    --fv-surface: #ffffff;
+    --fv-canvas: #f6f8f7;
+    --fv-border: #dde6e2;
+  }
+
+  body {
+    background-color: var(--fv-canvas);
+    color: #06231a;
+  }
+}
+
+.fv-emerald-silk {
+  background: linear-gradient(155deg, #031d15 0%, #053225 52%, #074534 100%);
+}
+
+.fv-gold-gradient {
+  background: linear-gradient(135deg, #e5c158 0%, #d4af37 50%, #b88a1e 100%);
+}

@@ -1,0 +1,43 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: facevision-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  ai-service:
+    build:
+      context: ./ai-service
+    container_name: facevision-ai-service
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./ai-service/.env.example
+
+  backend:
+    build:
+      context: ./backend
+    container_name: facevision-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env.example
+    depends_on:
+      - mongodb
+      - ai-service
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: facevision-frontend
+    ports:
+      - "5173:5173"
+    env_file:
+      - ./frontend/.env.example
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:

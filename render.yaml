@@ -1,0 +1,43 @@
+services:
+  - type: pserv
+    name: facevision-ai-service
+    runtime: docker
+    rootDir: ai-service
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: MAX_IMAGE_SIZE_MB
+        value: "10"
+      - key: MIN_DETECTION_CONFIDENCE
+        value: "0.5"
+
+  - type: web
+    name: facevision-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/server.js
+    healthCheckPath: /api/v1/health
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "5000"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_SERVICE_URL
+        fromService:
+          type: pserv
+          name: facevision-ai-service
+          property: hostport
+      - key: FRONTEND_URL
+        sync: false
+      - key: AI_REQUEST_TIMEOUT
+        value: "30000"
+      - key: MAX_IMAGE_SIZE_MB
+        value: "10"
