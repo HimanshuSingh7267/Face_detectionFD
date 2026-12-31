@@ -22,44 +22,44 @@ export default function HomePage() {
   return (
     <section className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="text-3xl font-bold tracking-tight text-[#06231A]">
           FaceVision Architecture Ready
         </h1>
-        <p className="text-slate-400 max-w-2xl">
+        <p className="text-[#4B635B] max-w-2xl">
           Frontend (React + Vite + Tailwind CSS), Backend (Node.js + Express), and
-          Python AI Service scaffolding are initialized for Phase 1.
+          Python AI Service are running on the Emerald, Gold &amp; White theme.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 max-w-2xl">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-5 flex items-start gap-3">
-          <Server className="w-5 h-5 text-sky-400 mt-0.5" />
+        <div className="rounded-xl border border-[#DDE6E2] bg-white p-5 flex items-start gap-3 shadow-xs">
+          <Server className="w-5 h-5 text-[#047857] mt-0.5" />
           <div>
-            <p className="text-sm font-medium text-slate-200">Backend API</p>
+            <p className="text-sm font-medium text-[#06231A]">Backend API</p>
             <div className="flex items-center gap-1.5 mt-1 text-xs">
               {backendStatus === 'online' ? (
                 <>
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-emerald-400">Connected (Port 5000)</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#047857]" />
+                  <span className="text-[#047857]">Connected (Port 5000)</span>
                 </>
               ) : backendStatus === 'checking' ? (
-                <span className="text-slate-400">Checking connection...</span>
+                <span className="text-[#4B635B]">Checking connection...</span>
               ) : (
                 <>
-                  <AlertCircle className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="text-amber-400">Offline (Start backend on 5000)</span>
+                  <AlertCircle className="w-3.5 h-3.5 text-[#B88A1E]" />
+                  <span className="text-[#8F6A14]">Offline (Start backend on 5000)</span>
                 </>
               )}
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-5 flex items-start gap-3">
-          <Cpu className="w-5 h-5 text-indigo-400 mt-0.5" />
+        <div className="rounded-xl border border-[#DDE6E2] bg-white p-5 flex items-start gap-3 shadow-xs">
+          <Cpu className="w-5 h-5 text-[#B88A1E] mt-0.5" />
           <div>
-            <p className="text-sm font-medium text-slate-200">AI Detection Engine</p>
-            <p className="text-xs text-slate-400 mt-1">
-              Scheduled for Phase 2 (Port 8000)
+            <p className="text-sm font-medium text-[#06231A]">AI Detection Engine</p>
+            <p className="text-xs text-[#4B635B] mt-1">
+              FastAPI + MediaPipe + ArcFace (Port 8000)
             </p>
           </div>
         </div>

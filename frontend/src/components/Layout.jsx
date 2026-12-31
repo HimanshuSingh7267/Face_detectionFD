@@ -3,15 +3,17 @@ import { ScanFace } from 'lucide-react';
 
 export default function Layout() {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
-      <header className="border-b border-slate-800 bg-slate-900/60 backdrop-blur">
+    <div className="min-h-screen flex flex-col bg-[#F6F8F7] text-[#06231A]">
+      <header className="border-b border-[#DDE6E2] bg-white/90 backdrop-blur">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <ScanFace className="w-6 h-6 text-sky-400" />
-            <span className="font-semibold text-lg tracking-tight">FaceVision</span>
+            <div className="w-8 h-8 rounded-lg fv-gold-gradient flex items-center justify-center shadow-xs">
+              <ScanFace className="w-5 h-5 text-[#04261C]" />
+            </div>
+            <span className="font-semibold text-lg tracking-tight text-[#06231A]">FaceVision</span>
           </div>
-          <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">
-            Phase 1 — Setup
+          <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#FDF8E8] text-[#8F6A14] border border-[#E8D28A]">
+            Emerald &amp; Gold Edition
           </span>
         </div>
       </header>
